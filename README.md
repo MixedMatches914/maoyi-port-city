@@ -18,7 +18,7 @@
 
 <br>
 
-[**🎮 在线体验**](https://tradeyi-final.app.workbuddy.host/?sharecode=NUCNMALBQ3)　·　[**🎬 60 秒宣传片**](https://tradeyi-trailer.app.workbuddy.host/?sharecode=FVJEOOFYFB)　·　[**📄 产品说明计划书**](./docs/产品说明计划书.md)
+[**🎮 在线体验**](https://mixedmatches914.github.io/maoyi-port-city/)　·　[**🎬 60 秒宣传片**](https://mixedmatches914.github.io/maoyi-port-city/trailer/)　·　[**📄 产品说明计划书**](./docs/产品说明计划书.md)
 
 </div>
 
@@ -157,7 +157,7 @@ node server.js
 
 ## 评委快速体验
 
-1. 打开 [在线 Demo](https://tradeyi-final.app.workbuddy.host/?sharecode=NUCNMALBQ3)
+1. 打开 [在线 Demo](https://mixedmatches914.github.io/maoyi-port-city/)
 2. 点击「推门上班」进入港口城市
 3. **WASD / 方向键**移动，靠近可交互对象按 **E**
 4. 走到贸易公司电脑前读今日询盘 → 工作台点问题完成三轮谈判
@@ -184,7 +184,9 @@ window.__tradeyi.terminal()       // 打开工作台
 ├── assets/
 │   ├── screenshots/              # 游戏截图（10 张）
 │   └── video/
-│       └── maoyi-trailer-1080p.mp4   # 60 秒宣传片原片（1920×1080 / 53 MB）
+│       └── maoyi-trailer-1080p.mp4   # 60 秒宣传片原片（1920×1080 / 53.5 MB）
+├── trailer/
+│   └── index.html            # 宣传片页（在线播放 + 下载）
 ├── docs/
 │   ├── 产品说明计划书.md          # 创作思路 / 技术方案 / 场景价值
 │   └── 宣传片说明.md              # 60 秒片的九镜分镜、配音与制作方式
@@ -206,9 +208,9 @@ window.__tradeyi.terminal()       // 打开工作台
 
 ## 60 秒宣传片
 
-[![60 秒宣传片](./assets/screenshots/trailer-poster.jpg)](https://tradeyi-trailer.app.workbuddy.host/?sharecode=FVJEOOFYFB)
+[![60 秒宣传片](./assets/screenshots/trailer-poster.jpg)](https://mixedmatches914.github.io/maoyi-port-city/trailer/)
 
-**[▶ 在线观看](https://tradeyi-trailer.app.workbuddy.host/?sharecode=FVJEOOFYFB)**　·　**[⬇ 下载原片 53 MB](./assets/video/maoyi-trailer-1080p.mp4)**　·　[分镜与制作说明](./docs/宣传片说明.md)
+**[▶ 在线观看](https://mixedmatches914.github.io/maoyi-port-city/trailer/)**　·　**[⬇ 下载原片 53 MB](./assets/video/maoyi-trailer-1080p.mp4)**　·　[分镜与制作说明](./docs/宣传片说明.md)
 
 1920×1080 / 30 fps / 60.0 秒 / 中文配音 + 音效 + BGM。所有画面为真实实机截取，未重绘 UI。
 
@@ -233,8 +235,8 @@ window.__tradeyi.terminal()       // 打开工作台
 | 赛事 | 知乎黑客松 S3 · 湾区共创季 |
 | 赛道 | 03 AI × 出海 |
 | 项目页 | [zhihu.com/hackathon/project/60157](https://www.zhihu.com/hackathon/project/60157?activity_code=zhihu_hackathon_2026_p3) |
-| 在线 Demo | [tradeyi-final](https://tradeyi-final.app.workbuddy.host/?sharecode=NUCNMALBQ3) |
-| 宣传片 | [tradeyi-trailer](https://tradeyi-trailer.app.workbuddy.host/?sharecode=FVJEOOFYFB) |
+| 在线 Demo | [在线 Demo](https://mixedmatches914.github.io/maoyi-port-city/) |
+| 宣传片 | [宣传片页](https://mixedmatches914.github.io/maoyi-port-city/trailer/) |
 | 宣传片片源 | [`assets/video/maoyi-trailer-1080p.mp4`](./assets/video/maoyi-trailer-1080p.mp4) |
 
 **素材声明**：刘看山形象仅限比赛期间使用，赛后不得商用。
