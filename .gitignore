@@ -1,0 +1,21 @@
+# 凭证与环境
+.env
+.env.local
+*.key
+*.pem
+
+# 依赖
+node_modules/
+package-lock.json
+
+# 日志
+*.log
+npm-debug.log*
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 临时文件
+*.tmp
+*.bak
