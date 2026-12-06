@@ -2126,10 +2126,7 @@ function noiseBurst(dur,vol,cutoff,delay){
 var AIB={checked:false,on:false,note:""};
 /* ===== API 基址：静态托管（GitHub Pages）下回退到已部署的服务端 ===== */
 var AI_BASE="";
-var AI_FALLBACKS=[
-  "https://tradeyi-final.app.workbuddy.host",
-  "https://tradeyi-smooth.app.workbuddy.host"
-];
+var AI_FALLBACKS=[]; /* 跨域回退已停用：平台网关拦截 POST，同域后端为准 */
 function aiUrl(path){ return (AI_BASE||"")+path; }
 function aiPickBase(){
   if(AI_BASE)return Promise.resolve(AI_BASE);
