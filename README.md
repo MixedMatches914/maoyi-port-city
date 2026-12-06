@@ -19,11 +19,19 @@
 
 <br>
 
-[**🤖 真 AI 试玩（推荐）**](https://ff1hzhgnz3hm.aiworks.site)　·　[**🎮 静态 Demo**](https://mixedmatches914.github.io/maoyi-port-city/)　·　[**🎬 60 秒宣传片**](https://mixedmatches914.github.io/maoyi-port-city/trailer/)　·　[**📄 产品说明计划书**](./docs/产品说明计划书.md)
+[**🤖 真 AI 试玩（推荐）**](https://ff1hzhgnz3hm.aiworks.site)　·　[**🎮 静态 Demo**](https://mixedmatches914.github.io/maoyi-port-city/)　·　[**🎬 60 秒宣传片**](https://mixedmatches914.github.io/maoyi-port-city/trailer/)　·　[**📊 评委快速入口 PPT**](./docs/评委快速入口.pptx)　·　[**📄 产品说明计划书**](./docs/产品说明计划书.md)
 
 <br>
 
 <sub>两个入口的区别：[真 AI 版](#两个入口该点哪个) 由 AI Works 承载后端，可真实调用知乎直答与知乎搜索；[静态 Demo](#两个入口该点哪个) 由 GitHub Pages 承载，玩法完整、AI 走本地降级。评审核心创新请优先使用真 AI 版。</sub>
+
+<br>
+
+**AI 预审动态演示**（真实操作录制：读信 → 点「让助手先看一眼」→ 助手给出可疑点与追问建议）
+
+<img src="./assets/screenshots/ai-precheck-demo.gif" alt="AI 预审动态演示" width="88%">
+
+<sub>助手「刘看山」只能看到邮件原文与已掌握的线索，因此会看错——玩家必须拿现场证据推翻它。</sub>
 
 </div>
 
