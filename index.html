@@ -1835,7 +1835,7 @@ function doBackCheck(cb){
   /* 真实行业情报：搜产品+市场+认证，拿真实公开信息做背景（1 次搜索） */
   if(typeof fetch==="function"&&navigator.onLine!==false){
     var q=c.product+" "+c.market+" 采购 认证 要求";
-    fetch("/api/search?q="+encodeURIComponent(q)+"&kind=zhihu&count=3")
+    fetch(aiUrl("/api/search?q="+encodeURIComponent(q)+"&kind=zhihu&count=3"))
       .then(function(r){return r.json();})
       .then(function(j){
         if(!j||!j.ok||!j.data)return;
@@ -2124,11 +2124,44 @@ function noiseBurst(dur,vol,cutoff,delay){
 }
 /* ============ 知乎直答接入层（有服务端就走真模型，没有就本地降级） ============ */
 var AIB={checked:false,on:false,note:""};
+/* ===== API 基址：静态托管（GitHub Pages）下回退到已部署的服务端 ===== */
+var AI_BASE="";
+var AI_FALLBACKS=[
+  "https://tradeyi-final.app.workbuddy.host",
+  "https://tradeyi-smooth.app.workbuddy.host"
+];
+function aiUrl(path){ return (AI_BASE||"")+path; }
+function aiPickBase(){
+  if(AI_BASE)return Promise.resolve(AI_BASE);
+  if(location.protocol==="file:")return Promise.resolve("");
+  /* 先探同源 */
+  return fetch("/api/health",{headers:{Accept:"application/json"}}).then(function(r){
+    if(!r.ok)throw new Error("no local api");
+    return r.json();
+  }).then(function(j){
+    AI_BASE=""; return j;
+  }).catch(function(){
+    /* 同源没有后端 → 逐个试已知服务端 */
+    var i=0;
+    function next(){
+      if(i>=AI_FALLBACKS.length)return Promise.resolve(null);
+      var base=AI_FALLBACKS[i++];
+      return fetch(base+"/api/health",{headers:{Accept:"application/json"}}).then(function(r){
+        if(!r.ok)throw new Error("bad");
+        return r.json();
+      }).then(function(j){
+        if(j&&j.hasKey){AI_BASE=base;return j;}
+        return next();
+      }).catch(next);
+    }
+    return next();
+  });
+}
 function aiHealth(){
   if(AIB.checked)return Promise.resolve(AIB.on);
   /* 直接双击 HTML 打开时不要发请求（file:// 必然 CORS 报错，控制台一片红） */
   if(location.protocol==="file:"){AIB.checked=true;AIB.on=false;AIB.note="本地模式（直接打开 HTML 时不连服务）";return Promise.resolve(false);}
-  return fetch("/api/health").then(function(r){return r.json();}).then(function(j){
+  return aiPickBase().then(function(j){
     AIB.checked=true;AIB.on=!!j.hasKey;
     AIB.note=AIB.on?"知乎直答已连接":"服务在，但未配置知乎凭证";
     return AIB.on;
@@ -2139,7 +2172,7 @@ function aiHealth(){
   });
 }
 function aiChat(messages){
-  return fetch("/api/ai",{method:"POST",headers:{"Content-Type":"application/json"},
+  return fetch(aiUrl("/api/ai"),{method:"POST",headers:{"Content-Type":"application/json"},
     body:JSON.stringify({messages:messages})}).then(function(r){
     if(!r.ok)return r.json().then(function(j){throw new Error(j.message||("HTTP "+r.status));});
     return r.json();
@@ -2346,7 +2379,7 @@ office:{name:"你的贸易公司",map:buildRoom(ROOM_LAYOUTS.office),spawn:{x:26
 {t:"printer",x:10,y:11},{t:"parcel",x:9,y:13},{t:"shelf",x:8,y:12,w:2,h:2},{t:"coffee",x:8,y:7},
 {t:"sofa",x:21,y:11,w:4,h:2},{t:"chair",x:12,y:12},{t:"chair",x:20,y:12},
 {t:"shelf",x:28,y:8,w:2,h:3},{t:"box",x:28,y:12},{t:"parcel",x:27,y:13},{t:"printer",x:12,y:7},
-{t:"desk",x:4,y:15,w:3,h:2},{t:"readingdesk",x:5,y:15,label:"阅读核验单"},{t:"chair",x:5,y:17},
+{t:"desk",x:4,y:15,w:3,h:2},{t:"readingdesk",x:5,y:15,label:"阅读核验单"},{t:"chair",x:6,y:18},
 {t:"npc",x:16,y:12,id:"assistant",label:"实习生 小陆",color:"#c58a5c"},
 {t:"door",x:16,y:18,to:"town",spawn:{x:216,y:464},label:"走出公司"}]},
 bank:{name:"港口银行",map:buildRoom(ROOM_LAYOUTS.bank),spawn:{x:224,y:248},objects:[
