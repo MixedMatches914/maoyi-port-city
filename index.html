@@ -1092,6 +1092,37 @@ body.shake{animation:shakeX .42s ease}
 .bigcase{margin:10px 0;padding:10px 12px;border:1px solid #b03a26;border-left:4px solid #b03a26;
   background:rgba(176,58,38,.12);color:#e8b4a8;font-size:12px}
 </style>
+
+<style id="perf-patch">
+/* ===== 性能优化：降低大屏下的合成开销 ===== */
+canvas#game{max-width:1600px!important;max-height:900px!important;}
+canvas{box-shadow:none!important;}
+canvas{filter:saturate(.96) contrast(1.04)!important;}
+canvas#game{will-change:transform;transform:translateZ(0);contain:layout paint;}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:radial-gradient(ellipse at center,rgba(40,32,24,.55) 0%,rgba(8,9,11,1) 72%);}
+</style>
+<style id="mobile-patch">
+/* ===== 移动端布局补丁：方向键不被 AI 面板遮挡 + 去掉画布黑边 ===== */
+@media(max-width:760px){
+  #game{height:auto!important;margin-top:0!important;width:100vw!important}
+  #viewport{align-items:center}
+  .touch{z-index:46!important;bottom:12px}
+  .ai-tip{bottom:120px!important;max-height:24vh!important}
+  #musicBtn{left:auto!important;right:8px!important;top:44px!important;bottom:auto!important}
+  #soundBtn{left:auto!important;right:8px!important;top:66px!important;bottom:auto!important}
+  /* 方向键改成标准十字排列：▲ 居中上，◀ ▼ ▶ 一行 */
+  .touch .pad{grid-template-columns:repeat(3,42px);grid-template-rows:repeat(2,42px);gap:4px}
+  .touch .pad [data-dir="up"]{grid-column:2;grid-row:1}
+  .touch .pad [data-dir="left"]{grid-column:1;grid-row:2}
+  .touch .pad [data-dir="down"]{grid-column:2;grid-row:2}
+  .touch .pad [data-dir="right"]{grid-column:3;grid-row:2}
+  /* 吐司提示抬到方向键之上，避免挡住 ▶ */
+  .toast{bottom:116px!important;max-width:calc(100vw - 24px);font-size:11px;text-align:center}
+  /* AI 面板按钮吸底，避免被 max-height 截成半截 */
+  .ai-tip .ai-buttons{position:sticky;bottom:0;background:var(--panel);padding-top:6px;padding-bottom:2px;z-index:2}
+}
+</style>
 </head>
 <body>
 <div id="bootSkeleton"><span>正在装载港口…</span><i></i></div>

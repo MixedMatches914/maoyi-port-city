@@ -182,10 +182,12 @@ window.__tradeyi.terminal()       // 打开工作台
 ├── index.html                    # 完整游戏（单文件，约 3 MB）
 ├── server.js                     # 可选静态服务器 + 知乎 API 代理
 ├── assets/
-│   └── screenshots/              # 游戏截图
+│   ├── screenshots/              # 游戏截图（10 张）
+│   └── video/
+│       └── maoyi-trailer-1080p.mp4   # 60 秒宣传片原片（1920×1080 / 53 MB）
 ├── docs/
 │   ├── 产品说明计划书.md          # 创作思路 / 技术方案 / 场景价值
-│   └── 宣传片说明.md              # 60 秒片的分镜与素材说明
+│   └── 宣传片说明.md              # 60 秒片的九镜分镜、配音与制作方式
 ├── LICENSE
 └── README.md
 ```
@@ -202,6 +204,28 @@ window.__tradeyi.terminal()       // 打开工作台
 
 ---
 
+## 60 秒宣传片
+
+[![60 秒宣传片](./assets/screenshots/trailer-poster.jpg)](https://tradeyi-trailer.app.workbuddy.host/?sharecode=FVJEOOFYFB)
+
+**[▶ 在线观看](https://tradeyi-trailer.app.workbuddy.host/?sharecode=FVJEOOFYFB)**　·　**[⬇ 下载原片 53 MB](./assets/video/maoyi-trailer-1080p.mp4)**　·　[分镜与制作说明](./docs/宣传片说明.md)
+
+1920×1080 / 30 fps / 60.0 秒 / 中文配音 + 音效 + BGM。所有画面为真实实机截取，未重绘 UI。
+
+| # | 时间 | 内容 |
+|---|---|---|
+| 1 | 0–9s | 英文询盘逐字打出，最后两行标红 |
+| 2 | 9–15.7s | 暖调港口街区，镜头缓推 |
+| 3 | 15.7–23s | 工作台全景 + 五步链路 |
+| 4 | 23–30s | 三轮谈判，耐心条 96% → 34% |
+| 5 | 30–37s | 证据板三卡落位 |
+| 6 | 37–43s | AI 助手：「它有六成机会，是错的」 |
+| 7 | 43–50s | 红章「已核验」砸下 |
+| 8 | 50–55s | 结算 +¥2,400 |
+| 9 | 55–60s | 片尾与试玩域名 |
+
+---
+
 ## 赛事信息
 
 | | |
@@ -211,6 +235,7 @@ window.__tradeyi.terminal()       // 打开工作台
 | 项目页 | [zhihu.com/hackathon/project/60157](https://www.zhihu.com/hackathon/project/60157?activity_code=zhihu_hackathon_2026_p3) |
 | 在线 Demo | [tradeyi-final](https://tradeyi-final.app.workbuddy.host/?sharecode=NUCNMALBQ3) |
 | 宣传片 | [tradeyi-trailer](https://tradeyi-trailer.app.workbuddy.host/?sharecode=FVJEOOFYFB) |
+| 宣传片片源 | [`assets/video/maoyi-trailer-1080p.mp4`](./assets/video/maoyi-trailer-1080p.mp4) |
 
 **素材声明**：刘看山形象仅限比赛期间使用，赛后不得商用。
 
