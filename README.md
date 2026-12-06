@@ -167,10 +167,10 @@ node server.js
 **直达任意场景**（浏览器控制台）：
 
 ```js
-window.__tradeyi.get()            // 查看游戏状态
-window.__tradeyi.enter("notary")  // 公证行
-window.__tradeyi.enter("bank")    // 银行
-window.__tradeyi.terminal()       // 打开工作台
+window.__portcity.get()            // 查看游戏状态
+window.__portcity.enter("notary")  // 公证行
+window.__portcity.enter("bank")    // 银行
+window.__portcity.terminal()       // 打开工作台
 ```
 
 ---
