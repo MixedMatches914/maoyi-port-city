@@ -1097,7 +1097,7 @@ body.shake{animation:shakeX .42s ease}
 /* ===== 性能优化：降低大屏下的合成开销 ===== */
 canvas#game{max-width:1600px!important;max-height:900px!important;}
 canvas{box-shadow:none!important;}
-canvas{filter:saturate(.96) contrast(1.04)!important;}
+canvas{filter:none!important;}
 canvas#game{will-change:transform;transform:translateZ(0);contain:layout paint;}
 body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;
   background:radial-gradient(ellipse at center,rgba(40,32,24,.55) 0%,rgba(8,9,11,1) 72%);}
@@ -2893,7 +2893,7 @@ function _oDrawChar(x,y,color,t,walk,kind){
     ctx.strokeStyle="rgba(196,208,216,"+(0.16+_pu*0.16).toFixed(2)+")";ctx.lineWidth=1.5;
     ctx.beginPath();ctx.ellipse(x,y+8,11,4.5,0,0,Math.PI*2);ctx.stroke();
     if(SHEETS.kanshan){var order={down:0,up:2,right:4,left:6}[dir]||0;
-      ctx.save();ctx.shadowColor="rgba(4,8,12,.95)";ctx.shadowBlur=7;
+      ctx.save();
       ctx.drawImage(SHEETS.kanshan,(order+fi)*10,0,10,14,x-10,y-26,20,28);
       ctx.restore();}
     else drawPixelRows(set[fi],KANSHAN_PAL,x-10,y-26,2);
@@ -4638,7 +4638,7 @@ function drawWorld(now){
   drawChar(ppx,ppy,"#f2a54b",now,true,"player");
   if(near){ctx.fillStyle="#ffd08a";ctx.font="bold 9px monospace";ctx.fillText("!",near.x*T-cam.x+6,near.y*T-cam.y-8);}
   ctx.fillStyle="rgba(16,12,20,.05)";ctx.fillRect(0,0,W,H);drawCloudShadows(now);ambient();drawLights(cam,now);drawWeather(now);
-  var g=ctx.createRadialGradient(W/2,H/2,80,W/2,H/2,300);g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(1,"rgba(0,0,0,.19)");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  if(!window.__vigGrad){window.__vigGrad=ctx.createRadialGradient(W/2,H/2,80,W/2,H/2,300);window.__vigGrad.addColorStop(0,"rgba(0,0,0,0)");window.__vigGrad.addColorStop(1,"rgba(0,0,0,.19)");}ctx.fillStyle=window.__vigGrad;ctx.fillRect(0,0,W,H);
   /* 圣诞树与礼物：城镇广场固定位 */
   if(S.scene==="town"&&season()){
     var _t=season().treeAt;
@@ -5365,7 +5365,7 @@ var _fpsFrames=0,_fpsT=Date.now(),_lowT=Date.now(),_lowCount=0,_liteToast=false;
 function loop(){var now=Date.now(),dt=Math.min((now-last)/1000,.05);last=now;if(!$("title").classList.contains("off"))drawTitleWorld();else{if(!$("terminal").classList.contains("on")&&!$("notebook").classList.contains("on")&&!npcOpen()){update(dt);clockAcc+=dt;if(clockAcc>=4){clockAcc=0;var _ct=S.time;S.time=Math.min(1430,S.time+1);if(typeof logChange==="function"&&S.time!==_ct)logChange("时间",_ct,S.time,"经营时间自然流逝（每4秒1分钟）");save();updateHUD();checkDeadline();}}drawWorld(now);}maybeAI(now);_fpsFrames++;if(now-_fpsT>=1000){var _fps=_fpsFrames;var _fm=$("fpsMeter");if(_fm&&_fm.style.display!=="none")_fm.textContent=_fps+" FPS";_fpsFrames=0;_fpsT=now;
   if(_fps<40&&now-_lowT>3000&&(Date.now()-(window.__bootT||0)>12000)){_lowCount++;_lowT=now;if(_lowCount>=2){document.body.classList.add("lite");if(!_liteToast){_liteToast=true;toast("已切换到流畅模式");}}}
   else if(_fps>=45){_lowCount=0;}
-  }setTimeout(loop,33);}
+  }setTimeout(loop,16);}
 function npcOpen(){return $("npcBox").classList.contains("on");}
 function typeText(el,text,speed){if(typeTimer)clearInterval(typeTimer);var i=0;el.textContent="";typeTimer=setInterval(function(){i+=2;el.textContent=text.slice(0,i);if(i>=text.length){clearInterval(typeTimer);typeTimer=null;}},speed||12);}
 var DEV_MODE=(function(){try{return location.search.indexOf("dev=1")>=0||localStorage.getItem("tradeyi.dev")==="1";}catch(e){return false;}})();
@@ -13351,7 +13351,7 @@ function apBDrawFurniture(o) {
     return;
   }
   ctx.save();
-  try { ctx.filter = "saturate(.55) brightness(1.02) contrast(1.02)"; } catch (e) { }
+  /* 性能：移除逐物件 canvas 滤镜，避免每帧多次离屏合成 */
   try { apDrawFurniture(o); } catch (e) { _oDrawFurniture(o); }
   ctx.restore();
 }
