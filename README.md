@@ -13,14 +13,33 @@
 <br>
 
 [![知乎黑客松 S3](https://img.shields.io/badge/知乎黑客松-S3%20·%20AI%20×%20出海-9c5b3c?style=flat-square)](https://www.zhihu.com/hackathon?activity_code=zhihu_hackathon_2026_p3)
+[![AI Works](https://img.shields.io/badge/AI%20Works-已上线%20·%20真模型-2f6fed?style=flat-square)](https://ff1hzhgnz3hm.aiworks.site)
 [![Single File](https://img.shields.io/badge/交付-单文件%20HTML5-f0c27a?style=flat-square)](#技术架构)
 [![License](https://img.shields.io/badge/License-MIT-4f9e6b?style=flat-square)](./LICENSE)
 
 <br>
 
-[**🎮 在线体验**](https://mixedmatches914.github.io/maoyi-port-city/)　·　[**🎬 60 秒宣传片**](https://mixedmatches914.github.io/maoyi-port-city/trailer/)　·　[**📄 产品说明计划书**](./docs/产品说明计划书.md)
+[**🤖 真 AI 试玩（推荐）**](https://ff1hzhgnz3hm.aiworks.site)　·　[**🎮 静态 Demo**](https://mixedmatches914.github.io/maoyi-port-city/)　·　[**🎬 60 秒宣传片**](https://mixedmatches914.github.io/maoyi-port-city/trailer/)　·　[**📄 产品说明计划书**](./docs/产品说明计划书.md)
+
+<br>
+
+<sub>两个入口的区别：[真 AI 版](#两个入口该点哪个) 由 AI Works 承载后端，可真实调用知乎直答与知乎搜索；[静态 Demo](#两个入口该点哪个) 由 GitHub Pages 承载，玩法完整、AI 走本地降级。评审核心创新请优先使用真 AI 版。</sub>
 
 </div>
+
+---
+
+## 两个入口该点哪个
+
+| | 🤖 [AI Works 真 AI 版](https://ff1hzhgnz3hm.aiworks.site)（推荐评审） | 🎮 [GitHub Pages 静态 Demo](https://mixedmatches914.github.io/maoyi-port-city/) |
+|---|---|---|
+| 玩法 | 完整，与静态版同一份 `index.html` | 完整 |
+| AI 预审 / 谈判建议 | **真实调用知乎直答 `zhida-fast-1p5`** | 本地预置降级文案 |
+| 联网背调 | **真实调用知乎搜索 / 全网搜索** | 本地预置线索 |
+| 依赖 | 平台托管 Node 后端，无需配置 | 纯静态，双击也能玩 |
+| 适合 | **评估 AI 场景价值（40% 权重）** | 快速看画面、离线或弱网环境 |
+
+> 两个入口使用**同一份游戏代码**。差别只在后端是否存在：静态站没有服务端，因此按设计自动降级；这不是 AI 功能的缺失，而是本项目"接口不可用时游戏仍然可玩"的工程策略。
 
 ---
 
@@ -122,7 +141,7 @@ server.js ──► openapi.zhihu.com
                  └─ 知乎搜索 / 全网搜索
 ```
 
-**凭证安全**：`ZHIHU_ACCESS_SECRET` 只存在于服务端 `.env`，前端 HTML 中没有任何密钥。
+**凭证安全**：`ZHIHU_ACCESS_SECRET` 只存在于服务端（本地开发时读 `.env`，AI Works 版由平台托管的服务端持有），前端 HTML 与公开仓库中没有任何密钥。
 
 **调用纪律**：搜索结果缓存 30 分钟；额度耗尽或接口失败时降级到本地建议，保证游戏始终可玩（不会因为 API 挂了就玩不了）。
 
@@ -130,7 +149,11 @@ server.js ──► openapi.zhihu.com
 
 ## 快速开始
 
-### 方式一：直接打开（无需 AI）
+### 方式一：在线体验真 AI（零配置，推荐）
+
+打开 **[https://ff1hzhgnz3hm.aiworks.site](https://ff1hzhgnz3hm.aiworks.site)** 即可。这是已通过审核的 AI Works 可运行版本，后端已托管，无需安装任何东西，直接体验真实模型调用。
+
+### 方式二：直接打开（无需 AI）
 
 ```
 双击 index.html 即可
@@ -138,7 +161,7 @@ server.js ──► openapi.zhihu.com
 
 会走本地降级文案——所有玩法完整可玩，只是 AI 建议变成预置版本。
 
-### 方式二：启用真实 AI（推荐）
+### 方式三：本地启用真实 AI
 
 ```bash
 # 1. 准备凭证：https://developer.zhihu.com/profile 申请 Access Secret
@@ -148,21 +171,26 @@ echo "ZHIHU_ACCESS_SECRET=你的secret" > .env
 # 3. 启动
 node server.js
 
-# 4. 浏览器打开 http://localhost:3000
+# 4. 浏览器打开 http://localhost:8787
 ```
 
-`/api/health` 会返回 `{ ok: true, hasKey: true }` 用于确认凭证已生效。
+`/api/health` 会返回 `{ ok: true, hasKey: true }` 用于确认凭证已生效。默认端口为 **8787**，也可通过 `PORT` 环境变量覆盖。
 
 ---
 
 ## 评委快速体验
 
-1. 打开 [在线 Demo](https://mixedmatches914.github.io/maoyi-port-city/)
+**30 秒路径（建议用真 AI 版）**：
+
+1. 打开 **[AI Works 真 AI 版](https://ff1hzhgnz3hm.aiworks.site)**（若要评估 AI 场景价值，务必用这个入口）
 2. 点击「推门上班」进入港口城市
 3. **WASD / 方向键**移动，靠近可交互对象按 **E**
 4. 走到贸易公司电脑前读今日询盘 → 工作台点问题完成三轮谈判
-5. 点「让助手先看一眼」体验 AI 预审（**这是核心创新的观察点**）
+5. 点「让助手先看一眼」体验 AI 预审（**这是核心创新的观察点**：它会指出可疑点，但刻意不下"是骗局"的结论）
 6. 去银行 / 仓库核查 → 把线索拖进右侧三格 → 决策页盖章
+7. 结算页查看复盘：**AI 给了几次建议、其中几次被你的证据推翻**
+
+若只想快速看画面或处于弱网环境，可改用 [GitHub Pages 静态 Demo](https://mixedmatches914.github.io/maoyi-port-city/)；该入口的 AI 为本地降级文案，不影响玩法完整性。
 
 **直达任意场景**（浏览器控制台）：
 
@@ -235,7 +263,9 @@ window.__portcity.terminal()       // 打开工作台
 | 赛事 | 知乎黑客松 S3 · 湾区共创季 |
 | 赛道 | 03 AI × 出海 |
 | 项目页 | [zhihu.com/hackathon/project/60157](https://www.zhihu.com/hackathon/project/60157?activity_code=zhihu_hackathon_2026_p3) |
-| 在线 Demo | [在线 Demo](https://mixedmatches914.github.io/maoyi-port-city/) |
+| **真 AI 可运行版（推荐）** | **[https://ff1hzhgnz3hm.aiworks.site](https://ff1hzhgnz3hm.aiworks.site)** · AI Works 审核通过 |
+| 静态 Demo | [mixedmatches914.github.io/maoyi-port-city](https://mixedmatches914.github.io/maoyi-port-city/) |
+| AI Works 项目页 | [zhihu.com/project/detail/121020](https://www.zhihu.com/project/detail/121020) |
 | 宣传片 | [宣传片页](https://mixedmatches914.github.io/maoyi-port-city/trailer/) |
 | 宣传片片源 | [`assets/video/maoyi-trailer-1080p.mp4`](./assets/video/maoyi-trailer-1080p.mp4) |
 
