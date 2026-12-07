@@ -19,7 +19,7 @@
 
 <br>
 
-[**🤖 真 AI 试玩（推荐）**](https://ff1hzhgnz3hm.aiworks.site)　·　[**🎮 静态 Demo**](https://mixedmatches914.github.io/maoyi-port-city/)　·　[**🎬 75 秒宣传片**](https://mixedmatches914.github.io/maoyi-port-city/trailer/)　·　[**📊 评委快速入口 PPT**](./docs/评委快速入口.pptx)　·　[**📄 产品说明计划书**](./docs/产品说明计划书.md)
+[**🤖 真 AI 试玩（推荐）**](https://ff1hzhgnz3hm.aiworks.site)　·　[**🎮 静态 Demo**](https://mixedmatches914.github.io/maoyi-port-city/)　·　[**🎬 108 秒演示片**](https://mixedmatches914.github.io/maoyi-port-city/trailer/)　·　[**📊 评委快速入口 PPT**](./docs/评委快速入口.pptx)　·　[**📄 产品说明计划书**](./docs/产品说明计划书.md)
 
 <br>
 
@@ -220,7 +220,7 @@ window.__portcity.terminal()       // 打开工作台
 ├── assets/
 │   ├── screenshots/              # 游戏截图（10 张）
 │   └── video/
-│       └── maoyi-trailer-1080p.mp4   # 75 秒宣传片原片（1920×1080 / 63 MB）
+│       └── maoyi-trailer-1080p.mp4   # 108 秒演示片原片（1920×1080 / 100.5 MB）
 ├── trailer/
 │   └── index.html            # 宣传片页（在线播放 + 下载）
 ├── docs/
@@ -242,13 +242,13 @@ window.__portcity.terminal()       // 打开工作台
 
 ---
 
-## 75 秒宣传片
+## 108 秒演示片
 
-[![75 秒宣传片](./assets/screenshots/trailer-poster.jpg)](https://mixedmatches914.github.io/maoyi-port-city/trailer/)
+[![108 秒演示片](./assets/screenshots/trailer-poster.jpg)](https://mixedmatches914.github.io/maoyi-port-city/trailer/)
 
-**[▶ 在线观看](https://mixedmatches914.github.io/maoyi-port-city/trailer/)**　·　**[⬇ 下载原片 63 MB](./assets/video/maoyi-trailer-1080p.mp4)**　·　[分镜与制作说明](./docs/宣传片说明.md)
+**[▶ 在线观看](https://mixedmatches914.github.io/maoyi-port-city/trailer/)**　·　**[⬇ 下载原片 100.5 MB](./assets/video/maoyi-trailer-1080p.mp4)**　·　[分镜与制作说明](./docs/宣传片说明.md)
 
-1920×1080 / 30 fps / 75 秒 / 中文配音 + 音效 + BGM。所有画面为真实实机截取，未重绘 UI。
+1920×1080 / 30 fps / 108 秒 / 中文配音 + 音效 + BGM。所有画面为真实实机截取，未重绘 UI。
 
 | # | 时间 | 内容 |
 |---|---|---|
