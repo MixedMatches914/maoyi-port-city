@@ -19,7 +19,7 @@
 
 <br>
 
-[**🤖 真 AI 试玩（推荐）**](https://ff1hzhgnz3hm.aiworks.site)　·　[**🎮 静态 Demo**](https://mixedmatches914.github.io/maoyi-port-city/)　·　[**🎬 60 秒宣传片**](https://mixedmatches914.github.io/maoyi-port-city/trailer/)　·　[**📊 评委快速入口 PPT**](./docs/评委快速入口.pptx)　·　[**📄 产品说明计划书**](./docs/产品说明计划书.md)
+[**🤖 真 AI 试玩（推荐）**](https://ff1hzhgnz3hm.aiworks.site)　·　[**🎮 静态 Demo**](https://mixedmatches914.github.io/maoyi-port-city/)　·　[**🎬 75 秒宣传片**](https://mixedmatches914.github.io/maoyi-port-city/trailer/)　·　[**📊 评委快速入口 PPT**](./docs/评委快速入口.pptx)　·　[**📄 产品说明计划书**](./docs/产品说明计划书.md)
 
 <br>
 
@@ -220,12 +220,12 @@ window.__portcity.terminal()       // 打开工作台
 ├── assets/
 │   ├── screenshots/              # 游戏截图（10 张）
 │   └── video/
-│       └── maoyi-trailer-1080p.mp4   # 60 秒宣传片原片（1920×1080 / 53.5 MB）
+│       └── maoyi-trailer-1080p.mp4   # 75 秒宣传片原片（1920×1080 / 63 MB）
 ├── trailer/
 │   └── index.html            # 宣传片页（在线播放 + 下载）
 ├── docs/
 │   ├── 产品说明计划书.md          # 创作思路 / 技术方案 / 场景价值
-│   └── 宣传片说明.md              # 60 秒片的九镜分镜、配音与制作方式
+│   └── 宣传片说明.md              # 宣传片分镜、配音与制作方式
 ├── LICENSE
 └── README.md
 ```
@@ -242,25 +242,23 @@ window.__portcity.terminal()       // 打开工作台
 
 ---
 
-## 60 秒宣传片
+## 75 秒宣传片
 
-[![60 秒宣传片](./assets/screenshots/trailer-poster.jpg)](https://mixedmatches914.github.io/maoyi-port-city/trailer/)
+[![75 秒宣传片](./assets/screenshots/trailer-poster.jpg)](https://mixedmatches914.github.io/maoyi-port-city/trailer/)
 
-**[▶ 在线观看](https://mixedmatches914.github.io/maoyi-port-city/trailer/)**　·　**[⬇ 下载原片 53 MB](./assets/video/maoyi-trailer-1080p.mp4)**　·　[分镜与制作说明](./docs/宣传片说明.md)
+**[▶ 在线观看](https://mixedmatches914.github.io/maoyi-port-city/trailer/)**　·　**[⬇ 下载原片 63 MB](./assets/video/maoyi-trailer-1080p.mp4)**　·　[分镜与制作说明](./docs/宣传片说明.md)
 
-1920×1080 / 30 fps / 60.0 秒 / 中文配音 + 音效 + BGM。所有画面为真实实机截取，未重绘 UI。
+1920×1080 / 30 fps / 75 秒 / 中文配音 + 音效 + BGM。所有画面为真实实机截取，未重绘 UI。
 
 | # | 时间 | 内容 |
 |---|---|---|
-| 1 | 0–9s | 英文询盘逐字打出，最后两行标红 |
-| 2 | 9–15.7s | 暖调港口街区，镜头缓推 |
-| 3 | 15.7–23s | 工作台全景 + 五步链路 |
-| 4 | 23–30s | 三轮谈判，耐心条 96% → 34% |
-| 5 | 30–37s | 证据板三卡落位 |
-| 6 | 37–43s | AI 助手：「它有六成机会，是错的」 |
-| 7 | 43–50s | 红章「已核验」砸下 |
-| 8 | 50–55s | 结算 +¥2,400 |
-| 9 | 55–60s | 片尾与试玩域名 |
+| 1 | 0–10s | 英文询盘与可疑句标红，悬念开场 |
+| 2 | 10–20s | 港口城市街景与办公室，镜头缓推 |
+| 3 | 20–35s | 工作台读信、客户档案与三轮追问 |
+| 4 | 35–50s | 证据板三格推理与核验单 |
+| 5 | 50–60s | 城市地图 15 个地点，现场核查 |
+| 6 | 60–70s | 「这一次，我选自己判断」——结算与多结局 |
+| 7 | 70–75s | 片尾：作品名与试玩入口 |
 
 ---
 
