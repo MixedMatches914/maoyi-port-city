@@ -246,7 +246,7 @@ window.__portcity.terminal()       // 打开工作台
 
 [![108 秒演示片](./assets/screenshots/trailer-poster.jpg)](https://mixedmatches914.github.io/maoyi-port-city/trailer/)
 
-**[▶ 在线观看](https://mixedmatches914.github.io/maoyi-port-city/trailer/)**　·　**[⬇ 下载原片 100.5 MB](./assets/video/maoyi-trailer-1080p.mp4)**　·　[分镜与制作说明](./docs/宣传片说明.md)
+**[▶ 在线观看](https://mixedmatches914.github.io/maoyi-port-city/trailer/)**　·　**[⬇ 下载原片 100.5 MB](https://github.com/MixedMatches914/maoyi-port-city/releases/download/v1.1-demo108/maoyi-demo-108s.mp4)**　·　[分镜与制作说明](./docs/宣传片说明.md)
 
 1920×1080 / 30 fps / 108 秒 / 中文配音 + 音效 + BGM。所有画面为真实实机截取，未重绘 UI。
 
@@ -273,7 +273,7 @@ window.__portcity.terminal()       // 打开工作台
 | 静态 Demo | [mixedmatches914.github.io/maoyi-port-city](https://mixedmatches914.github.io/maoyi-port-city/) |
 | AI Works 项目页 | [zhihu.com/project/detail/121020](https://www.zhihu.com/project/detail/121020) |
 | 宣传片 | [宣传片页](https://mixedmatches914.github.io/maoyi-port-city/trailer/) |
-| 宣传片片源 | [`assets/video/maoyi-trailer-1080p.mp4`](./assets/video/maoyi-trailer-1080p.mp4) |
+| 宣传片片源 | [`assets/video/maoyi-trailer-1080p.mp4`](https://github.com/MixedMatches914/maoyi-port-city/releases/download/v1.1-demo108/maoyi-demo-108s.mp4) |
 
 **素材声明**：刘看山形象仅限比赛期间使用，赛后不得商用。
 
